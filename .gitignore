@@ -1,0 +1,16 @@
+# Large data directories
+data/
+wts/
+viz/
+logs/
+__pycache__/
+colmap/
+
+# Large archives
+*.tar.gz
+
+# Misc downloads
+download?id=*
+
+# Log files (optional - comment out if you want to track logs)
+# *.log
