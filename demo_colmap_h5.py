@@ -270,6 +270,8 @@ if __name__ == '__main__':
     def pick_wts(net, finetuned_name, pretrained_name):
         if finetuned and os.path.exists(f'{finetuned}/{net}/{finetuned_name}'):
             return f'{finetuned}/{net}/{finetuned_name}'
+        if finetuned and os.path.exists(f'{finetuned}/{pretrained_name}'):
+            return f'{finetuned}/{pretrained_name}'
         return f'{pretrained}/{pretrained_name}'
 
     vnet_wts_fp = pick_wts('visibnet', 'iter_0020000.vmodel.npz', 'visibnet.model.npz')
