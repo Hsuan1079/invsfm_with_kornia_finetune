@@ -17,7 +17,7 @@ if args.lpips:
     import lpips as lpips_lib
 
 BASE = '/work/u313553047/invsfm/7scenes_demo'
-DIRS = ['original_sift', 'demo_kornia_no_finetune','chess_md_390k', 'chess_v2nyu_1e5_200k', 'chess_v2nyu_200k_2', 'chess_v2nyu_1e5_200k_2']
+DIRS = ['original_sift', 'demo_kornia_no_finetune','chess_v2nyu_kornia_original', 'chess_v2nyu_kornia_protect', 'chess_v2nyu_ninjadesc_protect']
 GT_DIR = os.path.join(BASE, 'gt_crops')
 OUT_MONTAGE = os.path.join(BASE, 'comparison_montage.png')
 OUT_STATS = os.path.join(BASE, 'comparison_stats.txt')
@@ -39,8 +39,11 @@ print(f"Found {n} gt images")
 
 # Verify all dirs have matching result files
 for d in DIRS:
-    results = sorted([f for f in os.listdir(os.path.join(BASE, d)) if f.startswith('result_')])
-    print(f"{d}: {len(results)} results")
+    if d == 'gt_crops':
+        print(f"{d}: {n} results")
+    else:
+        results = sorted([f for f in os.listdir(os.path.join(BASE, d)) if f.startswith('result_')])
+        print(f"{d}: {len(results)} results")
 
 # LPIPS model (VGG, perceptual metric)
 if args.lpips:
@@ -69,8 +72,11 @@ for i, gt_fname in enumerate(gt_files):
 
     row_imgs = [gt_img]
     for d in DIRS:
-        result_path = os.path.join(BASE, d, f'result_{i:03d}.png')
-        pred = get_pred(result_path)
+        if d == 'gt_crops':
+            pred = gt_img.copy()
+        else:
+            result_path = os.path.join(BASE, d, f'result_{i:03d}.png')
+            pred = get_pred(result_path)
         mae, s = compute_metrics(pred, gt_img)
         lp = compute_lpips(pred, gt_img) if args.lpips else 0.
         all_mae[d].append(mae)
